@@ -36,7 +36,7 @@ class Player {
     }
 
     const weaponDamage = this.weapon.getDamage();
-    return (this.attack + weaponDamage) * this.getLuck() / Math.max(1, distance);
+    return (this.attack + weaponDamage) * this.getLuck() / distance;
   }
 
   takeDamage(damage) {
@@ -177,9 +177,7 @@ class Warrior extends Player {
 
   takeDamage(damage) {
     if (this.life < this.initLife / 2 && this.magic > 0 && this.getLuck() > 0.8) {
-      const absorbedDamage = Math.min(this.magic, damage);
-      this.magic -= absorbedDamage;
-      super.takeDamage(damage - absorbedDamage);
+      this.magic = Math.max(0, this.magic - damage);
       return;
     }
 
@@ -208,7 +206,7 @@ class Archer extends Player {
 
     const weaponDamage = this.weapon.getDamage();
     return (this.attack + weaponDamage) * this.getLuck()
-      * Math.max(1, distance) / this.weapon.range;
+      * distance / this.weapon.range;
   }
 }
 

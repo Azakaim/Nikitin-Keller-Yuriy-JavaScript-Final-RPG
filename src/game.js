@@ -1,8 +1,8 @@
-function play(players, maxRounds = 1000) {
+function play(players) {
   let alivePlayers = players.filter(player => !player.isDead());
   let round = 1;
 
-  while (alivePlayers.length > 1 && round <= maxRounds) {
+  while (alivePlayers.length > 1) {
     console.log(`Ход ${round}.`);
 
     for (const player of alivePlayers) {
@@ -23,10 +23,6 @@ function play(players, maxRounds = 1000) {
   if (alivePlayers.length === 1) {
     console.log(`Победитель: ${alivePlayers[0].name}.`);
     return alivePlayers[0];
-  }
-
-  if (alivePlayers.length > 1) {
-    console.log('Достигнут предел ходов. Победитель не определен.');
   }
 
   return null;

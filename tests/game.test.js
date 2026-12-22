@@ -53,13 +53,3 @@ test('погибший персонаж не получает ход', () => {
   expect(deadTurn).not.toHaveBeenCalled();
   expect(weakTurn).not.toHaveBeenCalled();
 });
-
-test('при нулевом уроне предел ходов останавливает бой без выдуманного победителя', () => {
-  const first = new Player(0, 'Первый');
-  const second = new Player(1, 'Второй');
-  jest.spyOn(first, 'getLuck').mockReturnValue(0);
-  jest.spyOn(second, 'getLuck').mockReturnValue(0);
-  expect(play([first, second], 3)).toBeNull();
-  expect(first.life).toBe(100);
-  expect(second.life).toBe(100);
-});

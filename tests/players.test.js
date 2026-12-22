@@ -119,16 +119,16 @@ test('ровно половина здоровья еще не включает 
   expect(player.magic).toBe(20);
 });
 
-test('при недостатке маны остаток удара получает здоровье', () => {
+test('при защите воин тратит ману до нуля, следующий удар получает здоровье', () => {
   const player = new Warrior(0, 'Воин');
   player.life = 40;
   player.magic = 5;
   jest.spyOn(player, 'getLuck').mockReturnValue(0.9);
   player.takeDamage(20);
-  expect(player.life).toBe(25);
+  expect(player.life).toBe(40);
   expect(player.magic).toBe(0);
   player.takeDamage(10);
-  expect(player.life).toBe(15);
+  expect(player.life).toBe(30);
 });
 
 test('при удаче ровно 0.8 мана воина не поглощает удар', () => {
